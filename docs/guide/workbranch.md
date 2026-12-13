@@ -65,8 +65,8 @@ Example:
   "remote": "origin",
   "kind": "maintenance",
   "branch_types": ["feat", "fix", "docs", "chore", "refactor", "test"],
-  "programs": {"git_flow": "workspace/scripts/git-flow.py", "index_py": "workspace/scripts/index.py"},
-  "scanner": ["tests/scan-terms.sh"],
+  "programs": {"git_flow": "bin/git-flow.py", "index_py": "bin/index.py"},
+  "scanner": ["bin/scan-secrets.sh"],
   "data_root": {"in": "work", "path": "maintainers", "branch": "developer"},
   "requests": {"requests": "requests", "to_do": "to-do", "doing": "doing", "delivered": "dev",
                "released": ["qa", "main"], "dropped": "dropped"}
@@ -103,7 +103,7 @@ Each is given by its path in the profile; the docstring of the module named hold
 | --- | --- | --- |
 | `git_flow` | A Python file: `type`, `check-create`, `start`, `check-commit`, `check-push`; exit `0` yes, `1` refused (`refused: <reason>` on stderr), `2` usage | `common.py` |
 | `guard_bash` | A Python file loaded as a module: `walk(line, cwd, shared=...)` and the helpers and constants `place.py` lists | `place.py` |
-| `run_record` | A Python file: `init --root --clone --base` and `run --root --clone [--script] [--level] [--class] -- <command>` | `run.py` |
+| `run_record` | A Python file: `init --root --clone --base` and `run --root --clone [--script] [--level] [--class] -- <command>`; the product's `./run-record/run-record.py` answers it ([./docs/guide/run-record.md](run-record.md)) | `run.py` |
 | `index_py` | A Python file run with `--root <data root>`: `show`, `shape`, `move`, `set`, `eligible` (exit `3`: held only by the person's decision, its line `ask: request:<name>: <reasons>`) | `transition.py`, `requests.py` |
 | `index_driver_lib` | A bash library: `index_driver_configure`, `index_driver_require`, `index_check_changed` | `life.py`, `run.py` |
 | `scanner` | An argv run with the path and a range: exit `0` nothing found, `1` a secret found, anything else (or no scanner) not run, so nothing leaves | `leave.py` |

@@ -32,8 +32,4 @@ Python package, `workbranch`, one module per responsibility, each taking what it
 ## Not met yet
 
 What the rules of [./docs/architecture.md](../docs/architecture.md) and
-[./docs/components.md](../docs/components.md) ask and this component does not do yet:
-
-- The tests live in `./workbranch/tests/` with their own runner; `./change-control/` names
-  `python3 -m pytest ./workbranch/tests/test_<module>.py` for a changed module, a command that needs pytest and skips
-  the runner (listed in [./change-control/README.md](../change-control/README.md)).
+[./docs/components.md](../docs/components.md) ask and this component does not do yet: nothing.

@@ -16,15 +16,42 @@ release turns `Unreleased` into its version ([./docs/gitflow.md](docs/gitflow.md
 - The product's own repository, with the branches `developer`, `qa` and `main`, and its git flow.
 - The product's documentation: its architecture, its components, who decides what to test, and one guide page per
   script.
+- The roadmap of the product's components: what each does, what is done and what is missing.
 - `change-control`: what a change in a git repository needs, from its diff alone.
+- `flow`: the git flow program, answering from a table given as input the type of a branch, whether it may be
+  created, where it starts and whether a commit or a push is accepted; `bind` makes it the git flow `workbranch` is
+  given.
+- `flow-verdict`: the flow's verdict on a git command line, whether it moves a permanent branch or a tag, allowed
+  or refused with the reason, for the repository kinds given.
 - `workbranch`: the work branch component and its command line, `./workbranch/workbranch.py`, on the layout a
   profile gives (where the data root lives, whether the root itself is cloned, the branch types accepted): open,
   status, run (the judge of place decides, the execution record keeps it), push, close, discard, start over, start a
   request (also by the person's decision), merged, drop with a reason, the index's arguments, the language setting
   and the git hooks, each with `--help`, `--dry-run` and the exit codes `0`, `1`, `2`.
+- `session-env`: puts a git facade first on a session's `PATH`, through the environment file it is given, once per
+  file; with the facade missing it writes nothing, and it never changes the shell profile.
+- `run-record`: the execution record of a path, which runs each command given in it, records the command with
+  its result and marks the path as recorded; it answers the `run_record` program `workbranch` is given.
+- `change-control`: `--dry-run`, accepted with the same report; the conflicts to read of a new or changed rule (the
+  other rules on the same subject) and of a new or changed script (the other scripts of the same name or that define a
+  function it adds).
+- `publication`: promotes a chain of branches (`developer → qa → main`, the names an input) with the version tags,
+  in one atomic push of branches and tags; a fix on a branch above the first and its way down to the branches below;
+  a fix or a promotion refused while a way down is pending; the version taken from the changelog; only a commit whose
+  planned proof passed and was recorded is published; never a forced push: when one would be needed, it stops and
+  gives the person the command.
+- `shell-line`: reads a shell line, without running it, and says each command, the folder it runs in, each path it
+  touches and whether it reaches anything remote; the judge of place of `workbranch` can be given it in place of its
+  stand-in.
+- `index`: the index of requests and plans of a data root, its kinds, statuses and layout given by a
+  configuration: add, show, move, set, whether an item may start, the shape check of a transition commit, and the
+  merge driver of the index file.
 
 ### Changed
 
+- `change-control`: a Python test runs through its package's own runner, only its own module when the runner takes
+  `--only`, or with the standard library's `unittest`; `pytest` only for a test that uses it.
+- `change-control`: its tests write only in `./tmp/`, with no `TMPDIR` to set.
 - `workbranch`: a start over never deletes the branch on the remote: that is a forced push, given as the exact
   command for a person; the deletion of a merged branch is a plain push, only while the remote holds the tip judged
   merged.
